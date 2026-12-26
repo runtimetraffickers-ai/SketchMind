@@ -98,7 +98,25 @@ def plot_results(study):
 
     plt.show()
 
+def train_best_classifier():
 
+    with open("best_classifier.json", "r") as file:
+
+        params = json.load(file)
+
+    print("Training with best hyperparameters")
+
+    print(params)
+
+    train(
+        model_type="classifier",
+        epochs=10,
+        batch_size=params["batch_size"],
+        lr=params["lr"],
+        hidden_size=params["hidden_size"],
+        dropout=params["dropout"],
+        patience=5
+    )
 if __name__ == "__main__":
 
     sampler = optuna.samplers.TPESampler(
