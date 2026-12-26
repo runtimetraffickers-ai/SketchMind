@@ -1,0 +1,8 @@
+{
+    "lr": 0.000549622970772555,
+    "batch_size": 64,
+    "hidden_size": 256,
+    "latent_size": 64,
+    "embedding_size": 16,
+    "beta": 0.5
+}
