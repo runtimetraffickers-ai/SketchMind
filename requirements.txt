@@ -11,3 +11,4 @@ onnxruntime
 mlflow>=3.19,<4
 optuna
 seaborn
+scikit-image
