@@ -2,7 +2,7 @@
 $ErrorActionPreference = 'Stop'
 $project = Split-Path -Parent $PSScriptRoot
 $source = Join-Path $project 'public\models'
-$destination = Join-Path $PSScriptRoot 'models'
+$destination = Join-Path $project 'api\models'
 $files = @('classifier.onnx','encoder.onnx','decoder.onnx','classifier.json','generator.json')
 foreach ($name in $files) {
     $path = Join-Path $source $name

@@ -1,29 +1,18 @@
-# SketchMind · Drawing studio
+# SketchMind services
 
-Extract this folder into the existing SketchMind project. Keep DL, public/models and the training environment where they are. This web app uses the exported models directly. No training data, model weights or JavaScript package installation is included.
+Use the repository root for Vercel. Leave framework and build overrides unset.
+The public studio serves the drawing interface and forwards only the seven API routes
+below to private inference. Vercel supplies API_URL at request time.
 
-## Local launch
-
-Run these commands in PowerShell from the SketchMind project root with your existing virtual environment activated.
-
-```powershell
-python -m pip install -r web/requirements.txt
-python -m uvicorn main:app --app-dir web --port 8000
-```
-
-Open [the studio](http://127.0.0.1:8000) or [the API explorer](http://127.0.0.1:8000/docs). The browser connects automatically. Opening index.html directly cannot run inference.
-
-## Deploy the web directory
-
-Copy the exports into the deployment directory from the SketchMind root.
+From the repository root, prepare the exported models in PowerShell and run both services.
 
 ```powershell
 .\web\prepare-models.ps1
+vercel dev
 ```
 
-The script copies classifier.onnx, encoder.onnx, decoder.onnx, classifier.json and generator.json from public/models to web/models. It replaces earlier copies in web/models. Repeat this after any new export. Local inference prefers web/models if present and otherwise uses public/models.
-
-Commit the web directory including the copied model files. Set the Vercel project Root Directory to web, choose FastAPI and leave the install, build and output overrides empty. The app uses main.py and serves static assets at the root. Keep the training requirements.txt outside web. The deployment includes ONNX Runtime for CPU inference. No MLflow server is needed for inference.
+Open the local URL printed by Vercel. Commit the five exported files in api/models
+along with vercel.json, api and web. Repeat model preparation after each export.
 
 ## API
 
@@ -44,5 +33,3 @@ Drawing responses contain category and images, an array of PNG data URLs. Output
 ## Studio
 
 The starting cat is hand-coded example artwork. The first pen stroke replaces it. Recognition runs when you pause. Generate uses just the chosen category. Select a generated image to put it on the canvas. Use the A and B controls in Blend to draw two inputs. The History panel holds up to 32 results in memory until the tab reloads. The server does not write drawings to disk.
-
-This package was prepared without running the application or deployment.
