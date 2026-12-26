@@ -216,8 +216,7 @@ function changed(){
  if(mode==='predict')showPrediction(null);
  if(!ready)return;
  note(mode==='predict'?'Draw with dark strokes on a light background.':mode==='generate'?'Generation uses the selected category only.':mode==='interpolate'?'Use A and B to set the start and end drawings.':'Select the category that matches your sketch.');
- if(mode==='predict'&&current()?.image)timer=setTimeout(()=>run(true),550);
-}
+ 
 function selectCategory(name){
  category=name;
  for(const b of $('categories').children)b.setAttribute('aria-pressed',b.dataset.name===name);
@@ -351,7 +350,7 @@ $('history').onclick=()=>{
 };
 $('help').onclick=()=>{
  dialog('Studio guide');
- $('body').innerHTML='<p><strong>Recognize</strong> · Start a pen stroke to replace the example. The CNN checks your drawing when you pause. It always chooses among the eight trained categories.</p><p><strong>Generate</strong> · Pick a category. Higher creativity adds more variation to the random input.</p><p><strong>Variations</strong> · The model starts from your drawing. The slider changes how far the new sketches move from it.</p><p><strong>Reconstruct</strong> · See the details the encoder and decoder preserve. All model images use 28 × 28 pixels internally.</p><p><strong>Blend</strong> · Draw on A, switch to B and draw a second sketch of the same category. The endpoints are reconstructions.</p><p><strong>Shortcuts</strong> · P for pen, E for eraser, Ctrl + Z to undo, Ctrl + Shift + Z to redo.</p><p>Drawings are sent to this server for inference. This app keeps your session history in browser memory.</p>';
+ $('body').innerHTML='<p><strong>Recognize</strong> · Start a pen stroke to replace the example. Click Recognize sketch when you finish drawing. It always chooses among the eight trained categories.</p><p><strong>Generate</strong> · Pick a category. Higher creativity adds more variation to the random input.</p><p><strong>Variations</strong> · The model starts from your drawing. The slider changes how far the new sketches move from it.</p><p><strong>Reconstruct</strong> · See the details the encoder and decoder preserve. All model images use 28 × 28 pixels internally.</p><p><strong>Blend</strong> · Draw on A, switch to B and draw a second sketch of the same category. The endpoints are reconstructions.</p><p><strong>Shortcuts</strong> · P for pen, E for eraser, Ctrl + Z to undo, Ctrl + Shift + Z to redo.</p><p>Drawings are sent to this server for inference. This app keeps your session history in browser memory.</p>';
 };
 boards[0].past.push({image:null});boards[1].past.push({image:null});
 sizeCanvas();exampleCat();
