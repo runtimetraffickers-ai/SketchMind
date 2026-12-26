@@ -1,0 +1,6 @@
+{
+    "selected_model": "generator_trained.pth",
+    "test_mse": 0.025702134494980176,
+    "test_mae": 0.07538024097681045,
+    "test_ssim": 0.793064139428603
+}
