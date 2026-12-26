@@ -156,15 +156,8 @@ if __name__ == "__main__":
 
     model = SketchGenerator(
         hidden_size=256,
-        latent_size=32
-    )
-
-    model.load_state_dict(
-        torch.load(
-            "generator_conv.pth",
-            map_location=device,
-            weights_only=True
-        )
+        latent_size=32,
+        embedding_size=32
     )
 
     model = model.to(device)
@@ -175,11 +168,9 @@ if __name__ == "__main__":
 
     beta = 1.0
 
-    best_loss = validate_generator(model, val_loader, beta)
+    best_loss = float("inf")
 
-    torch.save(model.state_dict(), "generator_best.pth")
-
-    for epoch in range(5, epochs):
+    for epoch in range(epochs):
 
         start = time.time()
 
@@ -204,9 +195,11 @@ if __name__ == "__main__":
 
             torch.save(
                 model.state_dict(),
-                "generator_best.pth"
+                "generator_v3.pth"
             )
 
             print("Best model saved")
 
         print("------------------------------")
+
+    print("Best validation loss:", round(best_loss, 4))

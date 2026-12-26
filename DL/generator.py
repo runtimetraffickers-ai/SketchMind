@@ -7,11 +7,14 @@ from DL.data import categories
 
 class SketchGenerator(nn.Module):
 
-    def __init__(self, hidden_size=256, latent_size=32):
+    def __init__(self, hidden_size=256, latent_size=32, embedding_size=32):
 
         super().__init__()
 
         self.latent_size = latent_size
+
+        # Learn a representation for each category
+        self.embedding = nn.Embedding(8, embedding_size)
 
         # Encoder
         self.conv1 = nn.Conv2d(1, 32, 4, stride=2, padding=1)
@@ -20,16 +23,16 @@ class SketchGenerator(nn.Module):
 
         self.flatten = nn.Flatten()
 
-        self.fc1 = nn.Linear(64 * 7 * 7 + 8, hidden_size)
+        self.fc1 = nn.Linear(3136 + embedding_size, hidden_size)
 
         self.mean = nn.Linear(hidden_size, latent_size)
 
         self.logvar = nn.Linear(hidden_size, latent_size)
 
         # Decoder
-        self.fc2 = nn.Linear(latent_size + 8, hidden_size)
+        self.fc2 = nn.Linear(latent_size + embedding_size, hidden_size)
 
-        self.fc3 = nn.Linear(hidden_size, 64 * 7 * 7)
+        self.fc3 = nn.Linear(hidden_size + embedding_size, 3136)
 
         self.deconv1 = nn.ConvTranspose2d(
             64, 32, 4, stride=2, padding=1
@@ -54,14 +57,15 @@ class SketchGenerator(nn.Module):
 
         x = self.flatten(x)
 
-        labels = F.one_hot(labels, num_classes=8).float()
+        category = self.embedding(labels)
 
-        x = torch.cat((x, labels), dim=1)
+        x = torch.cat((x, category), dim=1)
 
         x = self.fc1(x)
         x = self.relu(x)
 
         mean = self.mean(x)
+
         logvar = self.logvar(x)
 
         return mean, logvar
@@ -80,12 +84,15 @@ class SketchGenerator(nn.Module):
 
     def decode(self, z, labels):
 
-        labels = F.one_hot(labels, num_classes=8).float()
+        category = self.embedding(labels)
 
-        x = torch.cat((z, labels), dim=1)
+        x = torch.cat((z, category), dim=1)
 
         x = self.fc2(x)
         x = self.relu(x)
+
+        # Provide category information again
+        x = torch.cat((x, category), dim=1)
 
         x = self.fc3(x)
         x = self.relu(x)
@@ -112,7 +119,7 @@ class SketchGenerator(nn.Module):
         return reconstructed, mean, logvar
 
 
-    def generate(self, labels):
+    def generate(self, labels, creativity=0.8):
 
         z = torch.randn(
             len(labels),
@@ -120,9 +127,13 @@ class SketchGenerator(nn.Module):
             device=labels.device
         )
 
+        z = z * creativity
+
         generated = self.decode(z, labels)
 
         return generated
+
+
 def show_generated(model):
 
     model.eval()
@@ -231,14 +242,14 @@ if __name__ == "__main__":
 
     model.load_state_dict(
         torch.load(
-            "generator_best.pth",
+            "generator_v3.pth",
             map_location="cpu",
             weights_only=True
         )
     )
 
-    train_loader, val_loader, test_loader = get_loaders()
+    print("V3 model loaded successfully")
 
     torch.manual_seed(42)
 
-    check_categories(model)
+    show_generated(model)
