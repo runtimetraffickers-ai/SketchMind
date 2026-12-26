@@ -1,0 +1,17 @@
+{
+  "categories": [
+    "cat",
+    "dog",
+    "airplane",
+    "car",
+    "house",
+    "flower",
+    "fish",
+    "tree"
+  ],
+  "image_size": 28,
+  "background": 0,
+  "ink": 1,
+  "input_layout": "NCHW",
+  "output": "logits"
+}
