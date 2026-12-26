@@ -1,0 +1,14 @@
+              precision    recall  f1-score   support
+
+         cat       0.79      0.84      0.81       750
+         dog       0.75      0.76      0.76       750
+    airplane       0.96      0.87      0.91       750
+         car       0.94      0.94      0.94       750
+       house       0.99      0.95      0.97       750
+      flower       0.92      0.92      0.92       750
+        fish       0.91      0.94      0.92       750
+        tree       0.93      0.94      0.94       750
+
+    accuracy                           0.89      6000
+   macro avg       0.90      0.89      0.90      6000
+weighted avg       0.90      0.89      0.90      6000
