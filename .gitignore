@@ -29,3 +29,8 @@ mlflow.db
 
 # VS Code
 .vscode/
+
+# Dataset
+data/raw/
+*.npy
+!data/selected/*.npy
