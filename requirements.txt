@@ -5,3 +5,6 @@ requests
 tqdm
 ipykernel
 torch
+pillow
+onnx
+onnxruntime
