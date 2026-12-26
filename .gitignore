@@ -13,10 +13,10 @@ data/raw/
 mlruns/
 mlartifacts/
 mlflow.db
-
 # Optuna
-*.db
-
+optuna.db
+optuna.db-*
+trial_*.pth
 # Model weights
 *.pth
 *.pt
