@@ -8,3 +8,5 @@ torch
 pillow
 onnx
 onnxruntime
+mlflow>=3.19,<4
+optuna

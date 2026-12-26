@@ -34,3 +34,11 @@ mlflow.db
 data/raw/
 *.npy
 !data/selected/*.npy
+
+# Training outputs
+runs/
+mlruns/
+mlartifacts/
+*.pth
+*.pt
+*.db
