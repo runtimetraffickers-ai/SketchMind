@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SketchMind · Drawing studio</title>
+<link rel="stylesheet" href="/style.css"><script defer src="/studio.js"></script>
+</head>
+<body>
+<header><div class="wrap header">
+<a class="brand" href="/" aria-label="SketchMind home"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.6"><ellipse cx="20" cy="20" rx="8" ry="18" transform="rotate(42 20 20)"/><ellipse cx="20" cy="20" rx="8" ry="18" transform="rotate(-42 20 20)"/></svg>SketchMind</a>
+<div class="links"><button id="history" data-icon="history">History</button><button id="help" data-icon="help">Guide</button></div>
+<button class="status" id="status" title="Reconnect to the inference server"><i></i><span>Connecting</span></button>
+</div></header>
+<main class="wrap">
+<div class="intro"><div><div class="eyebrow"><b></b> NEURAL DRAWING LAB</div><h1>Sketch studio<span>.</span></h1></div>
+<p id="hint">Draw an object and see what the model recognizes.</p></div>
+<nav id="modes" aria-label="Studio tools">
+<button data-mode="predict" data-icon="scan" aria-pressed="true">Recognize</button>
+<button data-mode="generate" data-icon="stars">Generate</button>
+<button data-mode="variations" data-icon="grid">Variations</button>
+<button data-mode="reconstruct" data-icon="layers">Reconstruct</button>
+<button data-mode="interpolate" data-icon="blend">Blend</button>
+</nav>
+<section class="layout">
+<article class="panel left">
+<div class="row top"><h2 id="boardTitle">Canvas</h2>
+<div id="switcher" hidden><button id="a" aria-pressed="true">A</button><button id="b">B</button></div>
+<div class="right"><button data-icon="upload" id="upload">Upload</button><input type="file" hidden id="file" accept="image/png,image/jpeg"><button data-icon="download" id="download">Save PNG</button></div></div>
+<div class="paper">
+<canvas id="canvas" width="768" height="768" aria-label="Drawing canvas. Draw with a pointer or use Upload."></canvas>
+<span id="blank" hidden>Draw here</span>
+<div class="sticker" id="sample">Example sketch</div>
+<button class="fresh" id="fresh" data-icon="plus">New sketch</button>
+</div>
+<div class="tools row">
+<button id="pen" data-icon="pen" aria-label="Pen" title="Pen (P)" aria-pressed="true"></button>
+<button id="eraser" data-icon="eraser" aria-label="Eraser" title="Eraser (E)"></button>
+<span class="divider"></span><label for="width" class="sizeLabel">Size</label><input type="range" id="width" min="3" max="52" value="16"><output id="px">16 px</output>
+<div class="right"><button id="undo" data-icon="undo" aria-label="Undo" title="Undo"></button><button id="redo" data-icon="redo" aria-label="Redo" title="Redo"></button><span class="divider"></span><button id="clear" data-icon="trash" aria-label="Clear" title="Clear canvas"></button></div>
+</div>
+</article>
+<article class="panel inspector">
+<div class="row top"><h2 id="resultTitle">Recognition</h2><span class="chip" id="model">CNN</span></div>
+<div id="settings" hidden>
+<div class="row"><label>Category</label><small id="categoryNote">Choose one</small></div>
+<div id="categories"></div>
+<div id="creativityGroup"><div class="row"><label for="creativity">Creativity</label><output id="amount">80%</output></div>
+<input type="range" id="creativity" min="0" max="100" value="80"></div>
+<div id="countGroup" class="row"><label for="count" id="countLabel">Drawings</label><select id="count"><option>1</option><option>2</option><option selected>4</option><option>6</option><option>8</option></select></div>
+</div>
+<div id="prediction" aria-live="polite">
+<div class="hero"><svg viewBox="0 0 460 156" preserveAspectRatio="none" id="waves" aria-hidden="true"></svg><div class="eyebrow">TOP MATCH</div><strong id="winner">—</strong><span id="confidence">Waiting for a drawing</span></div>
+<div class="row sub"><h3>Top predictions</h3><small>Confidence</small></div>
+<div id="bars"></div>
+</div>
+<div id="gallery" hidden></div>
+<div class="bottom"><p id="message" role="status"></p><button id="run" class="primary" disabled>Connecting…</button></div>
+</article>
+</section>
+<footer><span>SketchMind &nbsp; / &nbsp; <span id="meta">8 categories</span></span><span>Trained on <a href="https://quickdraw.withgoogle.com/data" target="_blank" rel="noopener">Google Quick, Draw!</a></span></footer>
+</main>
+<dialog id="modal"><div class="row top"><h2 id="dialogTitle"></h2><button id="close" aria-label="Close" data-icon="close"></button></div><div id="body"></div></dialog>
+</body></html>
