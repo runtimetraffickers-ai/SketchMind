@@ -1,0 +1,16 @@
+{
+  "categories": [
+    "cat",
+    "dog",
+    "airplane",
+    "car",
+    "house",
+    "flower",
+    "fish",
+    "tree"
+  ],
+  "latent_size": 64,
+  "image_size": 28,
+  "background": 0,
+  "ink": 1
+}
