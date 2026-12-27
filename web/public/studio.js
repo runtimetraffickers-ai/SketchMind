@@ -216,7 +216,7 @@ function changed(){
  if(mode==='predict')showPrediction(null);
  if(!ready)return;
  note(mode==='predict'?'Draw with dark strokes on a light background.':mode==='generate'?'Generation uses the selected category only.':mode==='interpolate'?'Use A and B to set the start and end drawings.':'Select the category that matches your sketch.');
- 
+}
 function selectCategory(name){
  category=name;
  for(const b of $('categories').children)b.setAttribute('aria-pressed',b.dataset.name===name);
