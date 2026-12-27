@@ -41,7 +41,6 @@ async def call_inference(request: Request):
         headers={"Cache-Control": "no-store"},
     )
 
-public = Path(__file__).resolve().parent / "public"
+ui = Path(__file__).resolve().parent / "ui"
 
-if not os.getenv("VERCEL") and public.is_dir():
-    app.mount("/", StaticFiles(directory=public, html=True))
+app.mount("/", StaticFiles(directory=ui, html=True))
